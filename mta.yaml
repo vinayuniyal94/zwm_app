@@ -1,0 +1,40 @@
+ID: zwm_app
+_schema-version: "3.1"
+version: 0.0.1
+
+modules:
+
+  # 🔹 Build module (only builds UI5 app)
+  - name: zwm_app_build
+    type: html5
+    path: .
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npm run build
+      build-result: dist
+
+  # 🔹 Deployer module (uploads to HTML5 repo)
+  - name: zwm_app_deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: zwm_app_html5_repo
+      - name: zwm_app_build
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: zwm_app_build
+          artifacts:
+            - dist
+          target-path: resources/
+
+resources:
+
+  # 🔹 HTML5 Application Repository
+  - name: zwm_app_html5_repo
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host

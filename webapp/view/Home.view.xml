@@ -1,0 +1,16 @@
+<mvc:View controllerName="com.personal.zwmapp.controller.Home"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer/>
+                <Button text="Save(F1)" type="Success" press="fnOnPressF1"></Button>
+                <Button text="Delete(F2)" type="Negative" press="fnOnPressF2"></Button>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
